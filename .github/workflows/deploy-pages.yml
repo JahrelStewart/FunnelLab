@@ -22,9 +22,6 @@ jobs:
   build:
     name: Build static site
     runs-on: ubuntu-latest
-    env:
-      VITE_FUNNELLAB_STATIC_MODE: "true"
-      VITE_BASE_PATH: "./"
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -39,9 +36,14 @@ jobs:
         run: npm ci
 
       - name: Test
+        env:
+          VITE_FUNNELLAB_STATIC_MODE: "false"
         run: npm test
 
       - name: Build
+        env:
+          VITE_FUNNELLAB_STATIC_MODE: "true"
+          VITE_BASE_PATH: "./"
         run: npm run build
 
       - name: Upload Pages artifact
