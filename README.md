@@ -33,7 +33,20 @@ Optional production-style settings:
 
 - `FUNNELLAB_DATA_PATH` points the durable JSON store at a persistent volume or alternate local file.
 - `VITE_FUNNELLAB_API_BASE_URL` points a separately hosted frontend at the API, for example `https://api.example.com`.
+- `VITE_FUNNELLAB_STATIC_MODE=true` runs the same dashboard workflows against browser `localStorage`, which is useful for GitHub Pages because Pages cannot run the Node API.
+- `VITE_BASE_PATH=./` keeps built assets relative so the app can run from a repository subpath such as `https://username.github.io/FunnelLab/`.
 - `PORT` and `HOST` are still supported as platform fallbacks for the API when `FUNNELLAB_API_PORT` or `FUNNELLAB_API_HOST` are not set.
+
+## GitHub Pages
+
+The repository includes a Pages workflow at `.github/workflows/deploy-pages.yml`. It builds the static app with:
+
+```env
+VITE_FUNNELLAB_STATIC_MODE=true
+VITE_BASE_PATH=./
+```
+
+In that mode the UI, event tracking, traffic simulation, A/B assignment, experiment editor, SEO/AEO editor, analyst view, and reset flow behave the same, but persistence is browser-local instead of the Node JSON file. Local full-stack development still uses the Node API by default.
 
 Separate scripts are available when useful:
 

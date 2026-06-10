@@ -13,8 +13,10 @@ export default defineConfig(({ mode }) => {
   const webHost = env.FUNNELLAB_WEB_HOST ?? "127.0.0.1";
   const webPort = readPort(env.FUNNELLAB_WEB_PORT, 5174);
   const apiBaseUrl = env.VITE_FUNNELLAB_API_BASE_URL?.replace(/\/$/, "");
+  const base = env.VITE_BASE_PATH ?? "./";
 
   return {
+    base,
     plugins: [react()],
     server: {
       host: webHost,
